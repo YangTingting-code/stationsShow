@@ -1,3 +1,6 @@
+// ====== 样式设置部分 ======
+// 注意：属性 "points_in_cluster" 用于聚类半径和颜色计算
+// 属性 "first_line" 用于区分线路颜色
 export const point_labels = {
   'text-color': '#fff',
   'text-halo-color': 'black',     // 白色描边增强可读性

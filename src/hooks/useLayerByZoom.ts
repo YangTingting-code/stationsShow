@@ -8,7 +8,8 @@ export function useLayerByZoom(map: mapboxgl.Map) {
   const tmsArr = useStationData()
   //标记当前的索引号 如果第一次进changeLayer函数索引号是1 因为默认先加载的是tms[1]的 不要误移除了
   let currentIndex = 1
-  //zoom变化逻辑
+  // zoom变化逻辑
+  // 保证缩放时切换对应的聚类图层
   function changeLayer() {
     const zoom = map.getZoom()
 
