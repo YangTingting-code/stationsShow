@@ -11,12 +11,10 @@ export function useLayerByZoom(map: mapboxgl.Map) {
   //zoom变化逻辑
   function changeLayer() {
     const zoom = map.getZoom()
-    // const index = tmsArr.findIndex(l=>l.min<=zoom && l.max>zoom)
+
     // 条件保持“左闭右开”
     const index = tmsArr.findIndex(l => zoom >= l.min && zoom < l.max);
-    console.log('zoom', zoom);
-    console.log('index', index);
-    console.log('currentIndex', currentIndex);
+
     //如果index=-1说明在tms数组里面没有找到匹配的layer
     //如果currentIndex === index说明当前的索引和之前匹配的一样 没有变化 不需要改变
     if (index === -1 || index === currentIndex) return
@@ -44,7 +42,6 @@ export function useLayerByZoom(map: mapboxgl.Map) {
   onUnmounted(() => {
     map.off('zoom', debounceChangeLayer)
   }) */
-
   return {
     bindZoom: () => {
       map.on('zoomend', debounceChangeLayer)

@@ -14,12 +14,9 @@ export function pointStyle(points_in_cluster = 'points_in_cluster', category = '
       ['interpolate',
         ['linear'],
         ['get', points_in_cluster], // 取属性point_count
-        1, 10,
+        1, 10,// 点数为1时半径10
         20, 40,
         50, 70
-        // 1, 8,      // 点数为1时半径10
-        // 4, 16,     // 点数为10时半径20
-        // 10, 25      // 点数为50时半径30
       ],
     ],
     'circle-color': [

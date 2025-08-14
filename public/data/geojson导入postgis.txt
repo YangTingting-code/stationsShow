@@ -1,18 +1,5 @@
-ogr2ogr -f "PostgreSQL" PG:"dbname=practice user=postgres password=NSBSyb56.78" D:\code\实战演练\streetLight\public\data\stations.geojson -nln your_table_name -nlt point 
+//geojson数据导入到数据库，之后再用GeoServer发布瓦片图层
+ogr2ogr -f "PostgreSQL" PG:"dbname=your_dbname user=your_db_owner password=your_psw" '本地geojson绝对路径' -nln your_table_name -nlt point 
 
 //json数据里面有数组 需要单独把lines类型改成jsonb
-ogr2ogr -f "PostgreSQL" \ PG:"dbname=practice user=postgres password=NSBSyb56.78" \ D:\code\实战演练\streetLight\public\data\stations.geojson \ -nln your_table \ -lco GEOMETRY_NAME=geom \ -lco FID=id \ -lco precision=NO \ -lco COLUMN_TYPES=lines=jsonb
-
-ogr2ogr.exe -f "PostgreSQL"...
-
-ogr2ogr.exe -f "PostgreSQL" ^
-PG:"dbname=practice user=postgres password=密码" ^
-"D:\code\实战演练\streetLight\public\data\stations.geojson" ^
--nln your_table ^
--lco GEOMETRY_NAME=geom ^
--lco FID=id ^
--lco precision=NO ^
--fieldTypeToString All ^
--lco COLUMN_TYPES=lines=jsonb
-
-ogr2ogr.exe -f "PostgreSQL" PG:"dbname=practice user=postgres password=NSBSyb56.78" "D:\code\实战演练\streetLight\public\data\stations.geojson" -nln your_table -lco GEOMETRY_NAME=geom -lco FID=id -lco precision=NO -fieldTypeToString All -lco COLUMN_TYPES=lines=jsonb
+ogr2ogr -f "PostgreSQL" \ PG:"dbname=your_dbname user=your_db_owner password=your_psw" \ '本地geojson绝对路径' \ -nln your_table \ -lco GEOMETRY_NAME=geom \ -lco FID=id \ -lco precision=NO \ -lco COLUMN_TYPES=lines=jsonb

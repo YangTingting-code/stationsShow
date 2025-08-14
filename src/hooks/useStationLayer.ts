@@ -5,11 +5,7 @@ import { useLayerByZoom } from './useLayerByZoom'
 import { useMapInteraction } from './useMapInteraction'
 
 export function useStationLayer(map: mapboxgl.Map) {
-  /* console.log(layerConfig)
-  console.log(map,
-    layerConfig[0].sourceId,
-    layerConfig[0].tmsSource,
-    layerConfig[0].tmsLayerName); */
+
   const layerConfig = useStationData()
   const { addLayer } = useClusterLayer(map)
   //监听zoom变化
@@ -34,7 +30,5 @@ export function useStationLayer(map: mapboxgl.Map) {
     unbindIn(layerConfig[2].sourceId, layerConfig[2].tmsLayerName)
   }
 
-  // featureState(layerConfig[2].sourceId, layerConfig[2].tmsLayerName)
-  // popup(layerConfig[2].tmsLayerName)
   return { bind, unbind }
 }

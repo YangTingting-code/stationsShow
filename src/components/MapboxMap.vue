@@ -14,7 +14,7 @@ props接收地图初始配置（中心点、缩放级别、样式url）
   //先声明 ,告诉 Vue “我可能会发哪些事件”
   const emits = defineEmits<{mapReady:[map:mapboxgl.Map]}>() // 具名元组语法：事件名 + 参数类型
   onMounted(()=>{
-    mapboxgl.accessToken = 'pk.eyJ1IjoiaDEzdDd0eHoiLCJhIjoiY201dDNwN2ZoMHVoODJqb3RybXNndzMzcCJ9.fC69bV3KK7rSuAJ4RKeSSQ'
+    mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN
     map = new mapboxgl.Map({
       container:mapContainer.value!,
       center:props.center,
